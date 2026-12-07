@@ -1,0 +1,50 @@
+$ resources
+lab-a | Engineering lab A | capacity=4 | LAB
+room-a | Meeting room A | capacity=8 | ROOM
+[exit 0]
+
+$ book room-a Olena 2026-12-08T10:00 2026-12-08T11:00 6
+CREATED 265a508d-a27f-41c8-a48d-6da47e03305f
+265a508d-a27f-41c8-a48d-6da47e03305f | room-a | Olena | 2026-12-08T10:00 -> 2026-12-08T11:00 | people=6 | ACTIVE
+[exit 0]
+
+$ book room-a Taras 2026-12-08T10:30 2026-12-08T11:30 3
+ERROR: Resource is already booked for this interval
+[exit 2]
+
+$ book lab-a Iryna 2026-12-08T12:00 2026-12-08T13:00 9
+ERROR: Attendees must be between 1 and 4
+[exit 2]
+
+$ book lab-a Iryna 2026-12-08T12:00 2026-12-08T15:00 3
+ERROR: Maximum duration is 2 hours
+[exit 2]
+
+$ book room-a Taras 2026-12-08T11:00 2026-12-08T12:00 3
+CREATED 48977e9e-aedb-4623-9060-3036e3eab2aa
+48977e9e-aedb-4623-9060-3036e3eab2aa | room-a | Taras | 2026-12-08T11:00 -> 2026-12-08T12:00 | people=3 | ACTIVE
+[exit 0]
+
+$ cancel 265a508d-a27f-41c8-a48d-6da47e03305f
+CANCELLED 265a508d-a27f-41c8-a48d-6da47e03305f
+[exit 0]
+
+$ book room-a Iryna 2026-12-08T10:00 2026-12-08T11:00 4
+CREATED a6f13528-b825-40cb-84e1-e69695a8a005
+a6f13528-b825-40cb-84e1-e69695a8a005 | room-a | Iryna | 2026-12-08T10:00 -> 2026-12-08T11:00 | people=4 | ACTIVE
+[exit 0]
+
+$ bookings
+BOOKINGS 3
+265a508d-a27f-41c8-a48d-6da47e03305f | room-a | Olena | 2026-12-08T10:00 -> 2026-12-08T11:00 | people=6 | CANCELLED
+a6f13528-b825-40cb-84e1-e69695a8a005 | room-a | Iryna | 2026-12-08T10:00 -> 2026-12-08T11:00 | people=4 | ACTIVE
+48977e9e-aedb-4623-9060-3036e3eab2aa | room-a | Taras | 2026-12-08T11:00 -> 2026-12-08T12:00 | people=3 | ACTIVE
+[exit 0]
+
+$ audit
+1 | 2026-12-07T19:50:24.276970400Z | CREATED | 265a508d-a27f-41c8-a48d-6da47e03305f
+2 | 2026-12-07T19:50:44.341757400Z | CREATED | 48977e9e-aedb-4623-9060-3036e3eab2aa
+3 | 2026-12-07T19:50:44.762253800Z | CANCELLED | 265a508d-a27f-41c8-a48d-6da47e03305f
+4 | 2026-12-07T19:50:45.241232600Z | CREATED | a6f13528-b825-40cb-84e1-e69695a8a005
+[exit 0]
+
